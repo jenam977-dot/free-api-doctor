@@ -1,0 +1,18 @@
+# Copy, edit, then: free-api-doctor --config providers.toml
+# Keys come from environment variables — never commit real keys.
+
+[[providers]]
+name = "groq"
+base_url = "https://api.groq.com/openai/v1"
+api_key_env = "GROQ_API_KEY"
+
+[[providers]]
+name = "openrouter"
+base_url = "https://openrouter.ai/api/v1"
+api_key_env = "OPENROUTER_API_KEY"
+model = "openrouter/free"
+
+[[providers]]
+name = "my-gateway"
+base_url = "https://llm.example.com/v1"
+api_key_env = "MY_GATEWAY_KEY"
