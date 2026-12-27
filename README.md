@@ -26,8 +26,11 @@ which deep-checks a single gateway.
 ## Install
 
 ```bash
-pip install free-api-doctor   # or: pipx install free-api-doctor
+pipx install git+https://github.com/jenam977-dot/free-api-doctor.git
+# or: pip install git+https://github.com/jenam977-dot/free-api-doctor.git
 ```
+
+PyPI release (`pip install free-api-doctor`) is prepared and pending first publish.
 
 Zero dependencies. Python ≥ 3.10 (TOML config needs 3.11+; JSON works everywhere).
 
