@@ -118,6 +118,35 @@ def check_provider(provider: Provider, timeout: float = 15.0, chat: bool = True)
     return r
 
 
+def load_env_file(path: str) -> dict:
+    """Parse a .env file into a dict. Values are never printed or logged.
+
+    Supports KEY=value, export KEY=value, single/double quotes, blank lines
+    and # comments. No variable expansion and no shell execution: a value
+    like $(cmd) or ${OTHER} stays literal text.
+    """
+    out: dict = {}
+    with open(path, encoding="utf-8") as f:
+        for line in f:
+            line = line.strip()
+            if not line or line.startswith("#"):
+                continue
+            if line.startswith("export "):
+                line = line[len("export "):].lstrip()
+            key, sep, value = line.partition("=")
+            key = key.strip()
+            if not sep or not key or not all(c.isalnum() or c == "_" for c in key):
+                continue
+            value = value.strip()
+            if len(value) >= 2 and value[0] == value[-1] and value[0] in "\"'":
+                value = value[1:-1]
+            else:
+                # Unquoted value: a trailing " # comment" is not part of it.
+                value = value.split(" #", 1)[0].strip()
+            out[key] = value
+    return out
+
+
 def providers_from_env(env: dict | None = None) -> list[Provider]:
     env = os.environ if env is None else env
     out = []
