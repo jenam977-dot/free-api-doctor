@@ -51,6 +51,7 @@ Or list any OpenAI-compatible endpoints in a config file
 (keys stay in environment variables, never in the file):
 
 ```bash
+free-api-doctor --env-file .env           # keys already in a .env file
 free-api-doctor --config providers.toml   # see examples/providers.toml
 free-api-doctor --provider mine=https://llm.example.com/v1
 ```
@@ -64,6 +65,7 @@ Options:
 | `--model NAME` | ping this model instead of the first listed |
 | `--timeout SECONDS` | per-request timeout (default 15) |
 | `--strict` | exit 1 unless **every** provider is OK (CI/cron) |
+| `--env-file PATH` | read keys from a `.env` file (repeatable; real environment wins, values never printed) |
 
 Exit code is 0 when at least one provider works, 1 when none do
 (or with `--strict`, when any fails), 2 when no providers are configured.
