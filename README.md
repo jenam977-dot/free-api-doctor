@@ -2,6 +2,7 @@
 
 [![CI](https://github.com/jenam977-dot/free-api-doctor/actions/workflows/ci.yml/badge.svg)](https://github.com/jenam977-dot/free-api-doctor/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![PyPI](https://img.shields.io/pypi/v/free-api-doctor.svg)](https://pypi.org/project/free-api-doctor/)
 
 **Which of your free AI APIs actually work right now?**
 
