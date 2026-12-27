@@ -1,5 +1,8 @@
 # Free API Doctor
 
+[![CI](https://github.com/jenam977-dot/free-api-doctor/actions/workflows/ci.yml/badge.svg)](https://github.com/jenam977-dot/free-api-doctor/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
 **Which of your free AI APIs actually work right now?**
 
 One command checks every OpenAI-compatible provider you have a key for —
@@ -26,11 +29,10 @@ which deep-checks a single gateway.
 ## Install
 
 ```bash
-pipx install git+https://github.com/jenam977-dot/free-api-doctor.git
-# or: pip install git+https://github.com/jenam977-dot/free-api-doctor.git
+pip install free-api-doctor
+# or without a permanent install: pipx run free-api-doctor
 ```
 
-PyPI release (`pip install free-api-doctor`) is prepared and pending first publish.
 
 Zero dependencies. Python ≥ 3.10 (TOML config needs 3.11+; JSON works everywhere).
 
@@ -83,6 +85,10 @@ API keys are read from the environment and **never printed** in any output.
 python -m pytest tests/ -q
 PYTHONPATH=src python -m free_api_doctor.cli --help
 ```
+
+## Contributing
+
+Issues and pull requests welcome. Good first contributions: a new check/rule with a test, a provider preset, or a docs fix. Run the test suite before opening a PR (see Develop above, where present).
 
 ## License
 
